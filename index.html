@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <header>
+            <h1>Business Task Manager</h1>
+            <p id="todayDate">Today: </p>
+
+            <div class="daily-counter">
+                <span>Main: 0</span>
+                <span>Emergency: 0</span>
+                <span>Middle: 0</span>
+                <span>Quick: 0</span>
+            </div>
+        </header>
+
+        <nav>
+            <button onclick="showPage('activePage')">Active Tasks</button>
+            <button onclick="showPage('completedPage')">Completed</button>
+            <button onclick="showPage('bankPage')">Task Bank</button>
+        </nav>
+
+        <!-- PAGE 1: ACTIVE TASKS -->
+        <section id="activePage" class="page">
+            <h2>Active Tasks</h2>
+
+            <div class="task-section">
+                <h3>Main Task</h3>
+                <div id="mainTaskSlot" class="task-slot">
+                    No main task assigned
+                </div>
+            </div>
+
+            <div class="task-section">
+                <h3>Emergency Task</h3>
+                <div id="emergencyTaskSlot" class="task-slot">
+                    No emergency task assigned
+                </div>
+            </div>
+
+            <div class="task-section">
+                <h3>Middle Tasks</h3>
+                <div id="middleTaskSlots" class="task-slot">
+                    No middle tasks assigned
+                </div>
+            </div>
+
+            <div class="task-section">
+                <h3>Quick Tasks</h3>
+                <div id="quickTaskSlots" class="task-slot">
+                    No quick tasks assigned
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: COMPLETED -->
+        <section id="completedPage" class="page hidden">
+            <h2>Completed Tasks</h2>
+
+            <div id="completedTasks">
+                No completed tasks yet
+            </div>
+        </section>
+
+        <!-- PAGE 3: TASK BANK -->
+        <section id="bankPage" class="page hidden">
+            <h2>Task Bank</h2>
+
+            <div class="bank-section">
+    <h3>Main Task Bank</h3>
+    <input type="text" id="mainInput" placeholder="Add main task">
+    <button onclick="addTaskToBank('main')">Add</button>
+    <ul id="mainBank"></ul>
+</div>
+
+<div class="bank-section">
+    <h3>Emergency Bank</h3>
+    <input type="text" id="emergencyInput" placeholder="Add emergency task">
+    <button onclick="addTaskToBank('emergency')">Add</button>
+    <ul id="emergencyBank"></ul>
+</div>
+
+<div class="bank-section">
+    <h3>Middle Task Bank</h3>
+    <input type="text" id="middleInput" placeholder="Add middle task">
+    <button onclick="addTaskToBank('middle')">Add</button>
+    <ul id="middleBank"></ul>
+</div>
+
+<div class="bank-section">
+    <h3>Quick Task Bank</h3>
+    <input type="text" id="quickInput" placeholder="Add quick task">
+    <button onclick="addTaskToBank('quick')">Add</button>
+    <ul id="quickBank"></ul>
+</div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
